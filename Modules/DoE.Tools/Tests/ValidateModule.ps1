@@ -41,14 +41,14 @@ catch {
 # Test 3: Function count
 Write-Host "`nTest 3: Verifying exported functions..." -ForegroundColor Yellow
 $commands = Get-Command -Module DoE.Tools
-if ($commands.Count -eq 15) {
-    Write-Host "  ✓ All 15 public functions exported" -ForegroundColor Green
+if ($commands.Count -eq 16) {
+    Write-Host "  ✓ All 16 public functions exported" -ForegroundColor Green
     foreach ($cmd in $commands | Sort-Object Name) {
         Write-Host "    - $($cmd.Name)" -ForegroundColor Gray
     }
 }
 else {
-    Write-Host "  ✗ Expected 15 functions, found $($commands.Count)" -ForegroundColor Red
+    Write-Host "  ✗ Expected 16 functions, found $($commands.Count)" -ForegroundColor Red
     exit 1
 }
 

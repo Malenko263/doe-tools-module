@@ -32,17 +32,17 @@ function Get-DoEIntuneDevice {
     found so scripts do not silently use an ambiguous device.
 
     .EXAMPLE
-    Get-DoEIntuneDevice -ComputerName "E5363S01-ABC123"
+    Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6"
 
     Returns all managed device information available from Intune for the computer.
 
     .EXAMPLE
-    Get-DoEIntuneDevice -ComputerName "E5363S01-ABC123" -Property serialNumber
+    Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6" -Property serialNumber
 
     Returns only the serialNumber property for the matching Intune device.
 
     .EXAMPLE
-    "E5363S01-ABC123", "E5363S01-XYZ789" | Get-DoEIntuneDevice -Property deviceName, serialNumber, complianceState
+    "MSA1B2C3D4E5F6", "MS7F8E9D0C1B2A" | Get-DoEIntuneDevice -Property deviceName, serialNumber, complianceState
 
     Looks up multiple computers from the pipeline and returns selected Intune properties.
 

@@ -367,6 +367,49 @@ Get-DoESchoolSearchBase -SiteCode "E5363S01" -SiteColour "Indigo"
 # Returns: OU=School Managed,OU=Computers,OU=E5363S01,OU=Schools,DC=Indigo,DC=Schools,DC=internal
 ```
 
+### Querying Active Directory
+
+**Simple AD Query:**
+
+```powershell
+# Query a computer from AD
+Get-DoEComputer -Name "MSA1B2C3D4E5F6" -SiteColour "Red"
+```
+
+**Pipeline Workflows:**
+
+```powershell
+# Find computer in AD, then query Intune
+Get-DoEComputer -Name "MSA1B2C3D4E5F6" -SiteColour "Red" | Get-DoEIntuneDevice
+
+# Find computer and remove from Intune
+Get-DoEComputer -Name "MSA1B2C3D4E5F6" -SiteColour "Red" | Remove-DoEIntuneDevice
+
+# Find all MS-prefixed devices in a site and retire them
+Get-DoEComputer -Name "MS*" -SiteColour "Red" | Remove-DoEDeviceEnrollment -Force
+```
+
+**Wildcard Searches:**
+
+```powershell
+# All MS-prefixed devices in a site
+Get-DoEComputer -Name "MSA1B2C3*" -SiteColour "Red"
+
+# All devices in a site
+Get-DoEComputer -Name "E5363S01-*" -SiteColour "Red"
+
+# Get additional properties
+Get-DoEComputer -Name "E5363S01-*" -SiteColour "Red" -Properties LastLogonDate, OperatingSystem
+```
+
+**Cross-Domain Queries:**
+
+```powershell
+# Query Red domain using Blue domain credentials
+$cred = Get-Credential -UserName "Blue\username"
+Get-DoEComputer -Name "E5363S01-*" -SiteColour "Red" -Credential $cred
+```
+
 ### Remote Session Management
 
 Create a remote session:
@@ -431,19 +474,19 @@ Connect-MgGraph -Scopes DeviceManagementManagedDevices.Read.All
 Get all Intune managed device details for a computer:
 
 ```powershell
-Get-DoEIntuneDevice -ComputerName "E5363S01-ABC123"
+Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6"
 ```
 
 Get only selected Intune properties, such as the serial number:
 
 ```powershell
-Get-DoEIntuneDevice -ComputerName "E5363S01-ABC123" -Property serialNumber
+Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6" -Property serialNumber
 ```
 
 Get selected details for multiple computers:
 
 ```powershell
-"E5363S01-ABC123", "E5363S01-XYZ789" |
+"MSA1B2C3D4E5F6", "MS7F8E9D0C1B2A" |
     Get-DoEIntuneDevice -Property deviceName, serialNumber, complianceState
 ```
 
@@ -498,14 +541,14 @@ When returning devices to leasing companies, they must be removed from both Intu
 Connect-MgGraph -Scopes "DeviceManagementManagedDevices.ReadWrite.All", "DeviceManagementServiceConfig.ReadWrite.All"
 
 # Remove from both Intune and Autopilot
-Remove-DoEDeviceEnrollment -DeviceName "E5363S01-NB-001"
+Remove-DoEDeviceEnrollment -DeviceName "MSA1B2C3D4E5F6"
 ```
 
 **Detailed Method - Get device info first:**
 
 ```powershell
 # Get device information including serial number
-$device = Get-DoEIntuneDevice -ComputerName "E5363S01-NB-001" -Property id, serialNumber, deviceName
+$device = Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6" -Property id, serialNumber, deviceName
 
 # Remove from both enrollments
 Remove-DoEDeviceEnrollment -IntuneDeviceId $device.id -SerialNumber $device.serialNumber -Force
@@ -515,7 +558,7 @@ Remove-DoEDeviceEnrollment -IntuneDeviceId $device.id -SerialNumber $device.seri
 
 ```powershell
 # Remove from Intune only
-Remove-DoEIntuneDevice -DeviceName "E5363S01-NB-001"
+Remove-DoEIntuneDevice -DeviceName "MSA1B2C3D4E5F6"
 
 # Remove from Autopilot only
 Remove-DoEAutopilotDevice -SerialNumber "ABC123456789"
@@ -572,9 +615,10 @@ $computers | Format-Table -AutoSize
 **Current Version:** 0.1.0
 **Status:** Core functionality implemented
 
-The module framework has been established with 19 working functions:
+The module framework has been established with 20 working functions:
 
-### Public Functions (15)
+### Public Functions (16)
+- ✅ `Get-DoEComputer` - Query Active Directory computers with automated search base construction
 - ✅ `Get-DoEEnvironment` - Environment detection and RSAT availability checking
 - ✅ `Get-DoEIntuneDevice` - Query Intune managed device details through Microsoft Graph
 - ✅ `Get-DoeModuleConfiguration` - Retrieve module configuration settings

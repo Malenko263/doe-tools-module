@@ -28,12 +28,12 @@ function Remove-DoEIntuneDevice {
     Removes the Intune device with the specified ID.
 
     .EXAMPLE
-    Remove-DoEIntuneDevice -DeviceName "E5363S01-NB-001"
+    Remove-DoEIntuneDevice -DeviceName "MSA1B2C3D4E5F6"
 
     Searches for and removes the device by name (with confirmation).
 
     .EXAMPLE
-    Get-DoEIntuneDevice -ComputerName "E5363S01-NB-001" | Remove-DoEIntuneDevice -Force
+    Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6" | Remove-DoEIntuneDevice -Force
 
     Retrieves a device and removes it without confirmation.
 

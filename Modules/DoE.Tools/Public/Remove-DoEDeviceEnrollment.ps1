@@ -40,18 +40,18 @@ function Remove-DoEDeviceEnrollment {
     Skip Autopilot removal (only remove from Intune).
 
     .EXAMPLE
-    Remove-DoEDeviceEnrollment -DeviceName "E5363S01-NB-001"
+    Remove-DoEDeviceEnrollment -DeviceName "MSA1B2C3D4E5F6"
 
     Searches for the device by name and removes it from both Intune and Autopilot.
 
     .EXAMPLE
-    $device = Get-DoEIntuneDevice -ComputerName "E5363S01-NB-001" -Property id, serialNumber, deviceName
+    $device = Get-DoEIntuneDevice -ComputerName "MSA1B2C3D4E5F6" -Property id, serialNumber, deviceName
     Remove-DoEDeviceEnrollment -IntuneDeviceId $device.id -SerialNumber $device.serialNumber -Force
 
     Retrieves device info and removes it from both services without confirmation.
 
     .EXAMPLE
-    Remove-DoEDeviceEnrollment -DeviceName "E5363S01-NB-001" -SkipAutopilot
+    Remove-DoEDeviceEnrollment -DeviceName "MSA1B2C3D4E5F6" -SkipAutopilot
 
     Removes device from Intune only, skipping Autopilot removal.
 

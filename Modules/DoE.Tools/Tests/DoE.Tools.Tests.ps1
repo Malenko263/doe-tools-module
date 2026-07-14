@@ -44,7 +44,7 @@ Describe 'DoE.Tools Module' {
         
         It 'Should export the correct number of functions' {
             $commands = Get-Command -Module DoE.Tools
-            $commands.Count | Should -Be 15
+            $commands.Count | Should -Be 16
         }
         
         It 'Should have a valid version number' {
@@ -76,7 +76,7 @@ Describe 'Get-DoEIntuneDevice' {
 
             [PSCustomObject]@{
                 Id              = 'managed-device-id'
-                DeviceName      = 'E5363S01-ABC123'
+                DeviceName      = 'MSA1B2C3D4E5F6'
                 SerialNumber    = 'SERIAL123'
                 ComplianceState = 'compliant'
             }
@@ -105,14 +105,14 @@ Describe 'Get-DoEIntuneDevice' {
 
     Context 'Intune lookup' {
         It 'Should query Intune by exact deviceName' {
-            Get-DoEIntuneDevice -ComputerName 'E5363S01-ABC123'
+            Get-DoEIntuneDevice -ComputerName 'MSA1B2C3D4E5F6'
 
-            $script:IntuneDeviceFilter | Should -Be "deviceName eq 'E5363S01-ABC123'"
+            $script:IntuneDeviceFilter | Should -Be "deviceName eq 'MSA1B2C3D4E5F6'"
             $script:IntuneDeviceAll.IsPresent | Should -Be $true
         }
 
         It 'Should return only selected properties when Property is supplied' {
-            $result = Get-DoEIntuneDevice -ComputerName 'E5363S01-ABC123' -Property SerialNumber
+            $result = Get-DoEIntuneDevice -ComputerName 'MSA1B2C3D4E5F6' -Property SerialNumber
 
             $script:IntuneDeviceProperty | Should -Contain 'serialNumber'
             $result.SerialNumber | Should -Be 'SERIAL123'
@@ -472,6 +472,44 @@ Describe 'Error Handling' {
     }
 }
 
+Describe 'Active Directory Integration' {
+    Context 'Get-DoEComputer' {
+        It 'Should have required parameters' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters.ContainsKey('Name') | Should -Be $true
+            $command.Parameters.ContainsKey('SiteCode') | Should -Be $true
+            $command.Parameters.ContainsKey('SiteColour') | Should -Be $true
+            $command.Parameters.ContainsKey('Properties') | Should -Be $true
+        }
+
+        It 'Should support pipeline input for Name' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters['Name'].Attributes.ValueFromPipeline | Should -Be $true
+        }
+
+        It 'Should have ComputerName alias for Name parameter' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters['Name'].Aliases | Should -Contain 'ComputerName'
+        }
+
+        It 'Should validate site code format' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters['SiteCode'].Attributes.ScriptBlock | Should -Not -BeNullOrEmpty
+        }
+
+        It 'Should validate site colour' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters['SiteColour'].Attributes.ScriptBlock | Should -Not -BeNullOrEmpty
+        }
+
+        It 'Should have IncludeAllComputers switch' {
+            $command = Get-Command Get-DoEComputer
+            $command.Parameters.ContainsKey('IncludeAllComputers') | Should -Be $true
+            $command.Parameters['IncludeAllComputers'].SwitchParameter | Should -Be $true
+        }
+    }
+}
+
 Describe 'Intune Device Management' {
     Context 'Get-DoEIntuneDevice' {
         BeforeAll {
@@ -483,7 +521,7 @@ Describe 'Intune Device Management' {
             Mock Get-MgDeviceManagementManagedDevice {
                 return @{
                     Id         = '12345678-1234-1234-1234-123456789012'
-                    DeviceName = 'E5363S01-NB-001'
+                    DeviceName = 'MSA1B2C3D4E5F6'
                 }
             } -ModuleName DoE.Tools
         }
