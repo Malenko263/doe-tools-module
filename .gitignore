@@ -1,0 +1,61 @@
+# PowerShell
+*.ps1xml
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+
+# Build artifacts
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# IDE and Editor files
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+TestResults/
+coverage/
+*.trx
+
+# Module build artifacts
+*.nupkg
+publish/
+
+# Configuration files with credentials (if any)
+*.credentials
+*.secrets
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Logs
+*.log
+
+# User-specific module configuration
+.DoETools/
+
+# Package management
+packages/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

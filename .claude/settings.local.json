@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pwsh:*)",
+      "Bash(cat:*)",
+      "Bash(git -C /Users/grim/Dev/PowerShell log --oneline --all)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
